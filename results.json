@@ -1,0 +1,359 @@
+{
+  "kpi": {
+    "total_books": 11123,
+    "avg_rating": 3.93,
+    "total_ratings": 199578299,
+    "unique_authors": 4215,
+    "unique_publishers": 2290,
+    "unique_languages": 27,
+    "best_book": "The Complete Calvin and Hobbes",
+    "most_read": "Twilight (Twilight  #1)"
+  },
+  "statistics": {
+    "average_rating": {
+      "count": 11123.0,
+      "mean": 3.93,
+      "std": 0.35,
+      "min": 0.0,
+      "25%": 3.77,
+      "50%": 3.96,
+      "75%": 4.14,
+      "max": 5.0
+    },
+    "num_pages": {
+      "count": 11123.0,
+      "mean": 336.41,
+      "std": 241.15,
+      "min": 0.0,
+      "25%": 192.0,
+      "50%": 299.0,
+      "75%": 416.0,
+      "max": 6576.0
+    },
+    "ratings_count": {
+      "count": 11123.0,
+      "mean": 17942.85,
+      "std": 112499.15,
+      "min": 0.0,
+      "25%": 104.0,
+      "50%": 745.0,
+      "75%": 5000.5,
+      "max": 4597666.0
+    },
+    "text_reviews_count": {
+      "count": 11123.0,
+      "mean": 542.05,
+      "std": 2576.62,
+      "min": 0.0,
+      "25%": 9.0,
+      "50%": 47.0,
+      "75%": 238.0,
+      "max": 94265.0
+    }
+  },
+  "missing_values": {
+    "pub_year": {
+      "count": 2,
+      "pct": 0.02
+    }
+  },
+  "rating_distribution": {
+    "<2": 9,
+    "2-2.5": 3,
+    "2.5-3": 66,
+    "3-3.5": 688,
+    "3.5-4": 5597,
+    "4-4.5": 4546,
+    "4.5-5": 189
+  },
+  "publications_per_year": {
+    "1990": 117,
+    "1991": 151,
+    "1992": 183,
+    "1993": 165,
+    "1994": 220,
+    "1995": 249,
+    "1996": 250,
+    "1997": 290,
+    "1998": 396,
+    "1999": 450,
+    "2000": 533,
+    "2001": 656,
+    "2002": 798,
+    "2003": 931,
+    "2004": 1069,
+    "2005": 1260,
+    "2006": 1700,
+    "2007": 518,
+    "2008": 49,
+    "2009": 42,
+    "2010": 37,
+    "2011": 24,
+    "2012": 21,
+    "2013": 15,
+    "2014": 9,
+    "2015": 10,
+    "2016": 6,
+    "2017": 7,
+    "2018": 5,
+    "2019": 6,
+    "2020": 1
+  },
+  "top_authors": [
+    {
+      "author": "William Shakespeare",
+      "books": 88
+    },
+    {
+      "author": "Stephen King",
+      "books": 82
+    },
+    {
+      "author": "J.R.R. Tolkien",
+      "books": 51
+    },
+    {
+      "author": "P.G. Wodehouse",
+      "books": 46
+    },
+    {
+      "author": "Agatha Christie",
+      "books": 45
+    },
+    {
+      "author": "James Patterson",
+      "books": 43
+    },
+    {
+      "author": "Roald Dahl",
+      "books": 41
+    },
+    {
+      "author": "Orson Scott Card",
+      "books": 40
+    },
+    {
+      "author": "Mercedes Lackey",
+      "books": 40
+    },
+    {
+      "author": "Rumiko Takahashi",
+      "books": 39
+    }
+  ],
+  "top_publishers": [
+    {
+      "publisher": "Vintage",
+      "books": 318
+    },
+    {
+      "publisher": "Penguin Books",
+      "books": 261
+    },
+    {
+      "publisher": "Penguin Classics",
+      "books": 184
+    },
+    {
+      "publisher": "Mariner Books",
+      "books": 150
+    },
+    {
+      "publisher": "Ballantine Books",
+      "books": 144
+    },
+    {
+      "publisher": "Harper Perennial",
+      "books": 112
+    },
+    {
+      "publisher": "HarperCollins",
+      "books": 112
+    },
+    {
+      "publisher": "Pocket Books",
+      "books": 111
+    },
+    {
+      "publisher": "Bantam",
+      "books": 110
+    },
+    {
+      "publisher": "VIZ Media LLC",
+      "books": 88
+    }
+  ],
+  "language_distribution": [
+    {
+      "language": "eng",
+      "books": 8908
+    },
+    {
+      "language": "en-US",
+      "books": 1408
+    },
+    {
+      "language": "spa",
+      "books": 218
+    },
+    {
+      "language": "en-GB",
+      "books": 214
+    },
+    {
+      "language": "fre",
+      "books": 144
+    },
+    {
+      "language": "ger",
+      "books": 99
+    },
+    {
+      "language": "jpn",
+      "books": 46
+    },
+    {
+      "language": "mul",
+      "books": 19
+    },
+    {
+      "language": "zho",
+      "books": 14
+    },
+    {
+      "language": "grc",
+      "books": 11
+    }
+  ],
+  "top_rated_books": [
+    {
+      "title": "The Complete Calvin and Hobbes",
+      "author": "Bill Watterson",
+      "average_rating": 4.82,
+      "ratings_count": 32213
+    },
+    {
+      "title": "Harry Potter Boxed Set  Books 1-5 (Harry Potter  #1-5)",
+      "author": "J.K. Rowling",
+      "average_rating": 4.78,
+      "ratings_count": 41428
+    },
+    {
+      "title": "It's a Magical World (Calvin and Hobbes  #11)",
+      "author": "Bill Watterson",
+      "average_rating": 4.76,
+      "ratings_count": 23875
+    },
+    {
+      "title": "Harry Potter Collection (Harry Potter  #1-6)",
+      "author": "J.K. Rowling",
+      "average_rating": 4.73,
+      "ratings_count": 28242
+    },
+    {
+      "title": "Homicidal Psycho Jungle Cat (Calvin and Hobbes #9)",
+      "author": "Bill Watterson",
+      "average_rating": 4.72,
+      "ratings_count": 15365
+    },
+    {
+      "title": "The Days Are Just Packed",
+      "author": "Bill Watterson",
+      "average_rating": 4.69,
+      "ratings_count": 20308
+    },
+    {
+      "title": "The Absolute Sandman  Volume One",
+      "author": "Neil Gaiman",
+      "average_rating": 4.65,
+      "ratings_count": 15640
+    },
+    {
+      "title": "The Calvin and Hobbes Tenth Anniversary Book",
+      "author": "Bill Watterson",
+      "average_rating": 4.63,
+      "ratings_count": 49122
+    },
+    {
+      "title": "J.R.R. Tolkien 4-Book Boxed Set: The Hobbit and The Lord of the Rings",
+      "author": "J.R.R. Tolkien",
+      "average_rating": 4.59,
+      "ratings_count": 101233
+    },
+    {
+      "title": "The Lord of the Rings: The Art of the Fellowship of the Ring",
+      "author": "Gary Russell",
+      "average_rating": 4.59,
+      "ratings_count": 26153
+    }
+  ],
+  "most_reviewed_books": [
+    {
+      "title": "Twilight (Twilight  #1)",
+      "author": "Stephenie Meyer",
+      "ratings_count": 4597666,
+      "average_rating": 3.59
+    },
+    {
+      "title": "The Hobbit  or There and Back Again",
+      "author": "J.R.R. Tolkien",
+      "ratings_count": 2530894,
+      "average_rating": 4.27
+    },
+    {
+      "title": "The Catcher in the Rye",
+      "author": "J.D. Salinger",
+      "ratings_count": 2457092,
+      "average_rating": 3.8
+    },
+    {
+      "title": "Angels & Demons (Robert Langdon  #1)",
+      "author": "Dan Brown",
+      "ratings_count": 2418736,
+      "average_rating": 3.89
+    },
+    {
+      "title": "Harry Potter and the Prisoner of Azkaban (Harry Potter  #3)",
+      "author": "J.K. Rowling",
+      "ratings_count": 2339585,
+      "average_rating": 4.56
+    },
+    {
+      "title": "Harry Potter and the Chamber of Secrets (Harry Potter  #2)",
+      "author": "J.K. Rowling",
+      "ratings_count": 2293963,
+      "average_rating": 4.42
+    },
+    {
+      "title": "Harry Potter and the Order of the Phoenix (Harry Potter  #5)",
+      "author": "J.K. Rowling",
+      "ratings_count": 2153167,
+      "average_rating": 4.49
+    },
+    {
+      "title": "The Fellowship of the Ring (The Lord of the Rings  #1)",
+      "author": "J.R.R. Tolkien",
+      "ratings_count": 2128944,
+      "average_rating": 4.36
+    },
+    {
+      "title": "Animal Farm",
+      "author": "George Orwell",
+      "ratings_count": 2111750,
+      "average_rating": 3.93
+    },
+    {
+      "title": "Harry Potter and the Half-Blood Prince (Harry Potter  #6)",
+      "author": "J.K. Rowling",
+      "ratings_count": 2095690,
+      "average_rating": 4.57
+    }
+  ],
+  "charts": {
+    "rating_distribution": "charts/rating_distribution.png",
+    "publications_per_year": "charts/publications_per_year.png",
+    "top_authors": "charts/top_authors.png",
+    "language_distribution": "charts/language_distribution.png",
+    "top_publishers": "charts/top_publishers.png"
+  }
+}

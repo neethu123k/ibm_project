@@ -1,0 +1,169 @@
+{
+  "total_raw_rows": 11123,
+  "issues": {
+    "column_whitespace": {
+      "label": "Column Name Whitespace",
+      "found": 1,
+      "severity": "low",
+      "details": "1 column(s) had leading/trailing spaces: ['  num_pages']",
+      "action": "Stripped whitespace from all column names with df.columns.str.strip()",
+      "before": "['  num_pages']",
+      "after": "['num_pages']"
+    },
+    "missing_values": {
+      "label": "Missing / Null Values",
+      "found": 0,
+      "severity": "low",
+      "details": "No null or empty values found.",
+      "action": "No rows dropped — only publication_date had 2 unparseable dates. pub_year coerced to NaN and kept.",
+      "before": "0 missing values",
+      "after": "2 rows with unparseable pub_date kept; pub_year set to NaN (0.02% of data)"
+    },
+    "coerce_failures": {
+      "label": "Non-Numeric Values in Numeric Columns",
+      "found": 0,
+      "severity": "none",
+      "details": "All numeric columns parse cleanly.",
+      "action": "Used pd.to_numeric(errors='coerce') — invalid entries become NaN.",
+      "before": "Raw string values in numeric columns",
+      "after": "Coerced to float/int; non-parseable → NaN"
+    },
+    "rating_range": {
+      "label": "Ratings Out of Range (0–5)",
+      "found": 0,
+      "severity": "none",
+      "details": "All ratings are within valid 0–5 range.",
+      "action": "No action needed.",
+      "before": "—",
+      "after": "— (data is clean)"
+    },
+    "zero_pages": {
+      "label": "Zero Page Count",
+      "found": 76,
+      "severity": "low",
+      "details": "76 book(s) have num_pages = 0 (likely digital/unknown editions).",
+      "action": "Kept as-is — zero pages is a known Goodreads placeholder for digital/audiobook editions.",
+      "before": "76 rows with num_pages = 0",
+      "after": "Retained — documented as placeholder value"
+    },
+    "zero_rating_value": {
+      "label": "Zero Average Rating",
+      "found": 25,
+      "severity": "low",
+      "details": "25 book(s) have average_rating = 0.0 (no ratings yet).",
+      "action": "Kept as-is — represents books with no reader ratings.",
+      "before": "25 rows with average_rating = 0.0",
+      "after": "Retained — represents unrated books"
+    },
+    "duplicate_bookids": {
+      "label": "Duplicate bookIDs",
+      "found": 0,
+      "severity": "none",
+      "details": "No duplicate bookIDs found.",
+      "action": "No action needed.",
+      "before": "—",
+      "after": "— (no duplicates)"
+    },
+    "duplicate_rows": {
+      "label": "Fully Duplicate Rows",
+      "found": 0,
+      "severity": "none",
+      "details": "No fully duplicate rows found.",
+      "action": "No action needed.",
+      "before": "—",
+      "after": "— (no duplicates)"
+    },
+    "bad_dates": {
+      "label": "Unparseable Publication Dates",
+      "found": 2,
+      "severity": "low",
+      "details": "2 row(s) had dates that could not be parsed.",
+      "action": "Used pd.to_datetime(errors='coerce') — bad dates become NaT; pub_year set to NaN.",
+      "before": "2 unparseable date strings",
+      "after": "pub_year = NaN for 2 rows (0.02% of data); all other fields intact"
+    },
+    "isbn_format": {
+      "label": "ISBN Format Anomalies",
+      "found": 1,
+      "severity": "low",
+      "details": "isbn: 1 not 10-char; isbn13: 0 not 13-char. Some are intentional (e.g. SBN format, dashes).",
+      "action": "Kept as-is — ISBNs are identifiers used for reference, not for computation.",
+      "before": "1 isbn + 0 isbn13 anomalies",
+      "after": "Retained as-is (identifier columns, not used in analysis)"
+    },
+    "language_missing": {
+      "label": "Missing Language Codes",
+      "found": 0,
+      "severity": "none",
+      "details": "No missing language codes.",
+      "action": "No action needed.",
+      "before": "—",
+      "after": "— (no missing values)"
+    }
+  },
+  "summary": {
+    "total_issues_found": 105,
+    "rows_dropped": 0,
+    "clean_rows": 11123,
+    "verdict": "MOSTLY CLEAN",
+    "verdict_detail": "The dataset is in good condition. The only real issue was 1 column name with a leading space (num_pages), which was fixed by stripping whitespace. 2 rows have unparseable publication dates (kept, pub_year set to NaN). 76 books have 0 pages (valid placeholder for digital/audiobooks). 25 books have a 0.0 rating (not yet rated by readers). No rows were dropped. All 11,123 records are retained for analysis."
+  },
+  "cleaning_steps": [
+    {
+      "step": 1,
+      "name": "Strip Column Name Whitespace",
+      "type": "fix",
+      "before": "Column '  num_pages' had a leading space",
+      "after": "Renamed to 'num_pages'",
+      "rows_affected": "0 rows dropped — header fix only"
+    },
+    {
+      "step": 2,
+      "name": "Coerce Numeric Columns",
+      "type": "fix",
+      "before": "average_rating, num_pages, ratings_count, text_reviews_count stored as strings",
+      "after": "Converted to float/int using pd.to_numeric(errors='coerce')",
+      "rows_affected": "0 rows dropped"
+    },
+    {
+      "step": 3,
+      "name": "Parse Publication Date → Year",
+      "type": "fix",
+      "before": "publication_date stored as raw string (M/D/YYYY). 2 unparseable.",
+      "after": "pub_year extracted as integer. 2 unparseable rows → pub_year = NaN",
+      "rows_affected": "2 rows affected (pub_year = NaN), 0 rows dropped"
+    },
+    {
+      "step": 4,
+      "name": "Zero Page Count — Documented",
+      "type": "documented",
+      "before": "76 rows have num_pages = 0",
+      "after": "Retained as valid placeholder for digital/audiobook editions",
+      "rows_affected": "76 rows kept as-is"
+    },
+    {
+      "step": 5,
+      "name": "Zero Rating Value — Documented",
+      "type": "documented",
+      "before": "25 rows have average_rating = 0.0",
+      "after": "Retained — represents books with no ratings yet",
+      "rows_affected": "25 rows kept as-is"
+    },
+    {
+      "step": 6,
+      "name": "ISBN Anomalies — Documented",
+      "type": "documented",
+      "before": "1 isbn entries not 10-char; 0 isbn13 entries not 13-char",
+      "after": "Retained as-is (identifier columns, not used in computation)",
+      "rows_affected": "0 rows dropped"
+    },
+    {
+      "step": 7,
+      "name": "No Duplicates Found",
+      "type": "verified",
+      "before": "Checked for duplicate bookIDs and fully duplicate rows",
+      "after": "0 duplicate bookIDs, 0 duplicate rows — dataset is unique",
+      "rows_affected": "0 rows dropped"
+    }
+  ]
+}
