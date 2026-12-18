@@ -1,0 +1,112 @@
+{
+  "pairs": {
+    "average_rating__ratings_count": {
+      "col_x": "average_rating",
+      "col_y": "ratings_count",
+      "label_x": "Avg Rating",
+      "label_y": "Ratings Count",
+      "pearson": 0.0382,
+      "spearman": 0.0863,
+      "strength": "Negligible",
+      "direction": "Positive",
+      "color_x": "#60a5fa",
+      "color_y": "#a78bfa",
+      "interpretation": "Negligible positive correlation (r=0.04). More popular books (high ratings count) tend to have slightly higher average ratings, but the relationship is weak — popularity alone doesn't guarantee quality."
+    },
+    "average_rating__text_reviews_count": {
+      "col_x": "average_rating",
+      "col_y": "text_reviews_count",
+      "label_x": "Avg Rating",
+      "label_y": "Text Reviews",
+      "pearson": 0.0337,
+      "spearman": 0.0321,
+      "strength": "Negligible",
+      "direction": "Positive",
+      "color_x": "#60a5fa",
+      "color_y": "#fbbf24",
+      "interpretation": "Negligible positive correlation (r=0.03). Books with more text reviews tend to have marginally higher ratings. Engaged readers who write reviews may rate more generously."
+    },
+    "average_rating__num_pages": {
+      "col_x": "average_rating",
+      "col_y": "num_pages",
+      "label_x": "Avg Rating",
+      "label_y": "Num Pages",
+      "pearson": 0.1505,
+      "spearman": 0.1099,
+      "strength": "Negligible",
+      "direction": "Positive",
+      "color_x": "#60a5fa",
+      "color_y": "#34d399",
+      "interpretation": "Negligible positive correlation (r=0.15). Very weak relationship. Page count has almost no influence on how readers rate a book."
+    },
+    "ratings_count__text_reviews_count": {
+      "col_x": "ratings_count",
+      "col_y": "text_reviews_count",
+      "label_x": "Ratings Count",
+      "label_y": "Text Reviews",
+      "pearson": 0.866,
+      "spearman": 0.9587,
+      "strength": "Strong",
+      "direction": "Positive",
+      "color_x": "#a78bfa",
+      "color_y": "#fbbf24",
+      "interpretation": "Strong positive correlation (r=0.87). Strong relationship — books with more total ratings also attract many more written reviews. Both metrics reflect overall engagement."
+    },
+    "ratings_count__num_pages": {
+      "col_x": "ratings_count",
+      "col_y": "num_pages",
+      "label_x": "Ratings Count",
+      "label_y": "Num Pages",
+      "pearson": 0.0343,
+      "spearman": 0.1853,
+      "strength": "Negligible",
+      "direction": "Positive",
+      "color_x": "#a78bfa",
+      "color_y": "#34d399",
+      "interpretation": "Negligible positive correlation (r=0.03). Very weak. A book's length does not predict how many people will rate it."
+    },
+    "text_reviews_count__num_pages": {
+      "col_x": "text_reviews_count",
+      "col_y": "num_pages",
+      "label_x": "Text Reviews",
+      "label_y": "Num Pages",
+      "pearson": 0.037,
+      "spearman": 0.168,
+      "strength": "Negligible",
+      "direction": "Positive",
+      "color_x": "#fbbf24",
+      "color_y": "#34d399",
+      "interpretation": "Negligible positive correlation (r=0.04). Negligible relationship. Readers write reviews based on engagement, not page count."
+    }
+  },
+  "full_matrix_pearson": {
+    "average_rating": {
+      "average_rating": 1.0,
+      "num_pages": 0.1505,
+      "ratings_count": 0.0382,
+      "text_reviews_count": 0.0337
+    },
+    "num_pages": {
+      "average_rating": 0.1505,
+      "num_pages": 1.0,
+      "ratings_count": 0.0343,
+      "text_reviews_count": 0.037
+    },
+    "ratings_count": {
+      "average_rating": 0.0382,
+      "num_pages": 0.0343,
+      "ratings_count": 1.0,
+      "text_reviews_count": 0.866
+    },
+    "text_reviews_count": {
+      "average_rating": 0.0337,
+      "num_pages": 0.037,
+      "ratings_count": 0.866,
+      "text_reviews_count": 1.0
+    }
+  },
+  "charts": {
+    "heatmap": "charts/corr_heatmap.png",
+    "scatter_matrix": "charts/corr_scatter_matrix.png"
+  }
+}

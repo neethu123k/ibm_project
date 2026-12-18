@@ -1,0 +1,71 @@
+{
+  "insight1": {
+    "title": "Popular books are rated slightly higher — but the difference is small",
+    "number": "Mean rating: Low=3.93 → Viral=4.05",
+    "stat": "ANOVA F=21.4, p=0.00000",
+    "confidence": "Statistically significant (p<0.001), but effect size is small",
+    "shows": "Books with more readers have marginally higher average ratings.",
+    "guess": "Could be selection bias — readers choose books they expect to enjoy; or social proof.",
+    "sure": "High confidence (ANOVA p<0.001, n=11,098), but correlation ≠ causation.",
+    "rank": 1
+  },
+  "insight2": {
+    "title": "Page count has negligible effect on rating — the project's core answer",
+    "number": "Pearson r = 0.166 (95% CI [0.148, 0.184])",
+    "stat": "p = 0.00000, Spearman ρ = 0.110",
+    "confidence": "Statistically significant but practically negligible. 95% CI entirely below 0.20.",
+    "shows": "r=0.166 means page count explains only 2.7% of variance in ratings.",
+    "guess": "Longer books may filter casual readers, but data cannot confirm this causal claim.",
+    "sure": "Very high confidence (n=11,022, p=0.00000). Effect is real but tiny.",
+    "rank": 2
+  },
+  "insight3": {
+    "title": "Language group has minimal impact on ratings — all cluster near 4.0",
+    "number": "Range: 3.94 – 4.27 across 7 language groups",
+    "stat": "Top: jpn (median=4.27, n=46)",
+    "confidence": "Descriptive only — no significance test across all languages applied here.",
+    "shows": "All language groups with ≥30 books show median ratings between 3.8 and 4.2.",
+    "guess": "Cultural differences in rating behaviour may exist but cannot be isolated without user data.",
+    "sure": "Moderate confidence. Language codes may mix editions, not true language of readership.",
+    "rank": 4
+  },
+  "insight4": {
+    "title": "Prolific authors mostly rate above the dataset average — quality and volume coexist",
+    "number": "7/10 top-10 authors rate above dataset mean (3.94)",
+    "stat": "Top author mean range: 3.79 – 4.22",
+    "confidence": "Descriptive. Small n per author (editions, not unique titles) limits inference.",
+    "shows": "Most highly-published authors maintain above-average ratings despite high output.",
+    "guess": "Could reflect catalogue curation bias — popular authors get more editions listed.",
+    "sure": "Low-moderate confidence. These are edition counts, not unique book titles.",
+    "rank": 3
+  },
+  "insight5": {
+    "title": "Popularity is power-law distributed — top 1% of books get 48% of all ratings",
+    "number": "Median ratings_count = 752 | Mean = 17,983 | Skew = 17.7",
+    "stat": "Top 1% (111 books) account for 48% of all 199,578,299 ratings",
+    "confidence": "High confidence — the skew is extreme and consistent with power-law distributions in cultural popularity.",
+    "shows": "Most books have very few ratings. A tiny minority of viral titles dominate total engagement.",
+    "guess": "Network effects likely amplify popularity. We cannot determine initial quality vs discovery luck from this data.",
+    "sure": "Very high confidence (n=11,098). Skewness=17.7 is unambiguous.",
+    "rank": 5
+  },
+  "conclusion": {
+    "project_question_answer": "Page count has a statistically significant but practically negligible correlation with rating (r=0.166, 95% CI [0.148,0.184]). Popularity (ratings_count) is the strongest predictor of a book's engagement, though it explains only marginal rating differences (ANOVA p<0.001, effect small). Language group has almost no impact — all major language groups cluster between 3.8 and 4.2 stars.",
+    "most_important_factor": "Reader engagement (ratings_count) — ANOVA F=21.4, p<0.001",
+    "recommendation_1": "For a publisher or editor: do not use page count as a quality proxy. Short books (under 150 pages) and long books (over 800 pages) receive nearly identical average ratings. Invest in discoverability and engagement rather than length.",
+    "recommendation_2": "For a recommendation engine team: weight your algorithm by engagement tier, not raw rating alone. The top 1% of books (111) account for ~48% of ratings. The remaining 99% of the catalogue is under-represented and worth surfacing.",
+    "limitations": [
+      "Dataset covers Goodreads editions, not unique titles — a popular book may appear many times with different page counts.",
+      "No publication-year filter applied; older books may have accumulated ratings over decades, inflating counts.",
+      "Language codes identify the edition language, not the reader's language — cultural rating differences cannot be reliably measured.",
+      "Missing data: 2 rows have invalid publication dates (kept as NaN). No demographic data on who rated what.",
+      "Goodreads users are self-selected book enthusiasts — ratings likely skew higher than the general population."
+    ],
+    "next_steps": [
+      "Obtain unique-title data (deduplicate by ISBN13) to get true per-book statistics.",
+      "Add genre/category labels — genre may be a far stronger predictor of rating than page count.",
+      "Collect time-series rating data to study whether ratings change as a book ages.",
+      "Apply regression with multiple features (pages, language, publisher, year) to isolate individual effects."
+    ]
+  }
+}
